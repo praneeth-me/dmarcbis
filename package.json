@@ -36,7 +36,7 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "test": "node --test",
+    "test": "node --experimental-strip-types --test \"test/**/*.test.ts\"",
     "demo": "node demo/demo.ts",
     "typecheck": "tsc --noEmit"
   },
