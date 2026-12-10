@@ -229,23 +229,17 @@ npm run typecheck   # tsc --noEmit
 
 There's no `dist/` and no bundler. `npm test` and `npm run demo` run the
 `.ts` source files directly — Node 22.6+ strips TypeScript's type syntax at
-load time without a separate compile step, and this project pins Node 24
-(see the parent repo's `.nvmrc`), well past that. `tsc` is still a
+load time without a separate compile step (on versions before 22.18 it needs
+`--experimental-strip-types`, which `npm test` passes). `tsc` is still a
 devDependency, but only for `npm run typecheck`, which type-checks the
 source without emitting anything. Adding a real build (`tsc` emitting `dist/`
 plus `.d.ts`) is the gate on a first npm release — see "Status" above.
 
 ## Development
 
-This repository is a **mirror**. The library is developed inside the
-[praneeth.me](https://praneeth.me) site repo and republished here with
-`git subtree split`, so every push replaces this repo's history wholesale.
-
-A pull request opened here can't be merged as-is — it would be overwritten on
-the next publish. Open an issue for a bug or a case the library gets wrong.
-A patch attached to the issue is the most reliable way to send a fix — there's
-no tooling on this side to preserve a PR branch across a mirror push, so it
-may sit until it's applied upstream by hand.
+This repository is where the library is developed. Fork or branch, make the
+change with its tests, and open a pull request — see
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Project layout
 

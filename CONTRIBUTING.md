@@ -17,7 +17,8 @@ npm run demo
 
 There is no build step for development. Node 22.6+ runs the TypeScript source
 directly via native type stripping, so `npm test` and `npm run demo` execute
-`src/` as-is. `npm run typecheck` runs `tsc --noEmit` and is the only thing
+`src/` as-is. (`npm run demo` needs Node 22.18+, or
+`node --experimental-strip-types demo/demo.ts`.) `npm run typecheck` runs `tsc --noEmit` and is the only thing
 TypeScript is installed for.
 
 ## The shape of the library
@@ -44,9 +45,10 @@ Every finding is an object, never a boolean and never a bare string:
 
 - **`code`** is a stable identifier. Consumers match on it, so treat a rename
   as a breaking change.
-- **`severity`** is `error` (the record is invalid or will be ignored by
-  receivers), `warning` (valid but probably not what you meant), or `info`
-  (correct, but there is something worth knowing).
+- **`severity`** is `error` (the published policy is not the policy in force),
+  `warning` (the policy applies, but something in the record isn't doing what
+  it appears to), or `info` (correct, but there is something worth knowing).
+  See "What `severity` means" in the README.
 - **`message`** is written for a human administrator, not a spec author.
   Prefer "receivers ignore it outright, which quietly turns a partial rollout
   into full enforcement" over "deprecated per §4.4". Explain the consequence.
@@ -81,12 +83,10 @@ If you are changing what the library says about a tag, cite the section.
 
 ## Pull requests
 
-This repo is a mirror (see the README's "Development" section) — a PR merged
-here doesn't survive the next publish, since every push replaces the whole
-history. Open an issue first; if it turns into a patch, attach it there rather
-than opening a PR against this repo directly. The same bar applies either way:
+Branch from `main` and open a pull request against it.
 
 - One concern per PR.
 - Tests with the change, not after it.
 - `npm test` and `npm run typecheck` both clean.
+- A [CHANGELOG.md](CHANGELOG.md) entry for anything user-visible.
 - Explain *why* in the description. The what is visible in the diff.
